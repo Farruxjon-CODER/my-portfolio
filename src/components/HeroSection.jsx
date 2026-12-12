@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { IconDownload } from "@tabler/icons-react";
 
 const ROLES = [
   "Full Stack Developer",
-  "UI/UX Designer",
-  "Java Specialist",
-  "Vibe Coder",
+  "Telegram Bot Developer",
+  "Vue & React Developer",
+  "Java · Spring Boot",
   "Product Builder",
 ];
 
@@ -214,7 +215,7 @@ export default function HeroSection() {
             variants={itemVariants}
             className="font-body text-lg text-slate-400/80 max-w-xl leading-relaxed mb-10"
           >
-            I craft immersive digital experiences where design meets engineering.
+            I build Telegram bots, payment systems, web apps and APIs.
             Obsessed with clean code, pixel-perfect UI, and products that
             <span className="text-cyan-neon/90"> actually delight</span> users.
           </motion.p>
@@ -242,12 +243,14 @@ export default function HeroSection() {
 
             <motion.a
               href="cv.pdf"
-              className="glass px-8 py-4 rounded-lg font-display font-semibold text-sm tracking-wide border border-white/10 text-white/80 hover:text-cyan-neon hover:border-cyan-neon/40 transition-colors duration-300"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 glass px-8 py-4 rounded-lg font-display font-semibold text-sm tracking-wide border border-white/10 text-white/80 hover:text-cyan-neon hover:border-cyan-neon/40 transition-colors duration-300"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
               data-cursor
             >
-              Download CV ↓
+              Download CV <IconDownload size={16} stroke={2} />
             </motion.a>
           </motion.div>
 
@@ -257,9 +260,9 @@ export default function HeroSection() {
             className="flex gap-8 mt-16 pt-8 border-t border-white/[0.06]"
           >
             {[
-              { val: "5+", label: "Years Experience" },
-              { val: "40+", label: "Projects Shipped" },
-              { val: "15+", label: "Happy Clients" },
+              { val: "1+", label: "Years Experience" },
+              { val: "30+", label: "Repositories" },
+              { val: "7+", label: "Telegram Bots" },
             ].map(({ val, label }) => (
               <div key={label} className="flex flex-col gap-1">
                 <span className="font-display text-2xl font-bold gradient-text">{val}</span>

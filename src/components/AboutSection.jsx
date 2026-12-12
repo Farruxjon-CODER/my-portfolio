@@ -6,6 +6,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import { IconArrowRight } from "@tabler/icons-react";
 
 /* ── Tilt card with magnetic effect ── */
 function TiltCard() {
@@ -92,13 +93,20 @@ function TiltCard() {
           </p>
           {/* Mini social row */}
           <div className="flex gap-3 mt-3">
-            {["GitHub", "LinkedIn", "Telegram"].map((s) => (
-              <span
+            {[
+              ["GitHub", "https://github.com/Farruxjon-CODER"],
+              ["LinkedIn", "https://www.linkedin.com/in/farrux-yusupjanov-260150373"],
+              ["Telegram", "https://t.me/xamidovc_dev"],
+            ].map(([s, href]) => (
+              <a
                 key={s}
-                className="font-mono text-[10px] text-slate-500 hover:text-cyan-neon transition-colors cursor-pointer"
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-[10px] text-slate-500 hover:text-cyan-neon transition-colors"
               >
                 {s}
-              </span>
+              </a>
             ))}
           </div>
         </div>
@@ -112,7 +120,7 @@ function TiltCard() {
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
       >
         <span className="font-mono text-xs text-cyan-neon">
-          🚀 Open to work
+          Open to work
         </span>
       </motion.div>
     </motion.div>
@@ -173,21 +181,21 @@ function Reveal({ children, delay = 0, direction = "up" }) {
 export default function AboutSection() {
   const experiences = [
     {
-      role: "Senior Frontend Engineer",
-      // company: "TechCorp Inc.",
+      role: "Full Stack Developer",
+      company: "Freelance",
       period: "2025 – Present",
       color: "#00f5ff",
     },
     {
-      role: "Full Stack Developer",
-      // company: "StartupXYZ",
+      role: "Telegram Bot Developer",
+      company: "Payments, AI agents, Mini Apps",
       period: "2025 – Present",
       color: "#bf5fff",
     },
     {
-      role: "UI/UX Designer",
-      // company: "Creative Studio",
-      period: "2025 – Present",
+      role: "Frontend Developer",
+      company: "IT Shaharcha",
+      period: "2025",
       color: "#00f5ff",
     },
   ];
@@ -237,8 +245,8 @@ export default function AboutSection() {
               {/* Stats below card */}
               <div className="grid grid-cols-3 gap-3 mt-6">
                 <StatPill number="1+" label="Years Experience" delay={0.2} />
-                <StatPill number="20+" label="Projects Shipped" delay={0.3} />
-                <StatPill number="15+" label="Happy Clients" delay={0.4} />
+                <StatPill number="30+" label="Repositories" delay={0.3} />
+                <StatPill number="7+" label="Telegram Bots" delay={0.4} />
               </div>
             </div>
           </Reveal>
@@ -256,16 +264,18 @@ export default function AboutSection() {
 
             <Reveal delay={0.22}>
               <p className="font-body text-slate-400 leading-relaxed text-[15px]">
-                I'm a full-stack developer with a designer's eye, based in Uzbekistan. I thrive at the intersection of elegant code and design — building products that are fast, accessible,
-                and a genuine joy to use.
+                I'm a full-stack developer from Syrdarya, Uzbekistan. I build
+                Telegram bots, payment systems, REST APIs and web apps with
+                Vue, React, Node.js and Java — products that are fast,
+                accessible and a genuine joy to use.
               </p>
             </Reveal>
 
             <Reveal delay={0.28}>
               <p className="font-body text-slate-400 leading-relaxed text-[15px]">
-                When I'm not coding, you'll find me exploring generative art,
-                contributing to open source, or obsessing over the perfect cup
-                of pour-over. I believe the best interfaces are the ones you
+                Recently I've been shipping AI agents on Cloudflare Workers,
+                offline-first PWA games and multilingual sites for local
+                businesses. I believe the best interfaces are the ones you
                 don't notice — they just{" "}
                 <span className="text-cyan-neon/90 font-medium">feel right</span>.
               </p>
@@ -348,7 +358,7 @@ export default function AboutSection() {
                   data-cursor
                 >
                   See my work
-                  <span className="text-cyan-neon">→</span>
+                  <IconArrowRight size={16} stroke={2} className="text-cyan-neon" />
                 </motion.a>
               </div>
             </Reveal>

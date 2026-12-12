@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { IconArrowUp, IconHeartFilled } from "@tabler/icons-react";
 
 /* ── Social icon button ── */
 const SOCIALS = [
@@ -45,7 +46,7 @@ const SOCIALS = [
   },
   {
     label: "Email",
-    href: "yusufjonovfarrux77@gmail.com",
+    href: "mailto:yusufjonovfarrux77@gmail.com",
     color: "#00f5ff",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -158,7 +159,7 @@ function BackToTop() {
           animate={{ y: [0, -3, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          ↑
+          <IconArrowUp size={16} stroke={2} />
         </motion.span>
       </div>
       <span className="font-mono text-[10px] text-slate-600 tracking-widest uppercase
@@ -321,7 +322,7 @@ export default function Footer() {
                 transition={{ duration: 1.2, repeat: Infinity }}
                 className="text-red-500/70"
               >
-                ♥
+                <IconHeartFilled size={12} />
               </motion.span>
               and too much coffee.
             </p>

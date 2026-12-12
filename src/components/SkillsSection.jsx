@@ -1,34 +1,44 @@
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
+import {
+  IconBrandVue, IconBrandReact, IconBrandTypescript, IconBrandJavascript, IconBrandNextjs,
+  IconBrandTailwind, IconBrandFramerMotion, IconBrandNodejs, IconBrandTelegram, IconCoffee,
+  IconBrandPython, IconDatabase, IconBrandMongodb, IconBrandPrisma, IconApi, IconBrandFigma,
+  IconPencil, IconComponents, IconBrandGit, IconBrandDocker, IconBrandCloudflare, IconCloud,
+  IconBrandFirebase,
+} from "@tabler/icons-react";
 
 /* ── Skill data ── */
 const CATEGORIES = ["All", "Frontend", "Backend", "Design", "DevOps"];
 
 const SKILLS = [
   // Frontend
-  { name: "React", category: "Frontend", level: 70, icon: "⚛️", color: "#61DAFB" },
-  { name: "TypeScript", category: "Frontend", level: 70, icon: "🔷", color: "#3178C6" },
-  { name: "Next.js", category: "Frontend", level: 70, icon: "▲", color: "#ffffff" },
-  { name: "Tailwind CSS", category: "Frontend", level: 95, icon: "🌊", color: "#06B6D4" },
-  { name: "Framer Motion", category: "Frontend", level: 82, icon: "🎞️", color: "#FF0055" },
-  { name: "Vue.js", category: "Frontend", level: 95, icon: "💚", color: "#42B883" },
+  { name: "Vue.js", category: "Frontend", level: 95, icon: IconBrandVue, color: "#42B883" },
+  { name: "React", category: "Frontend", level: 75, icon: IconBrandReact, color: "#61DAFB" },
+  { name: "TypeScript", category: "Frontend", level: 75, icon: IconBrandTypescript, color: "#3178C6" },
+  { name: "JavaScript", category: "Frontend", level: 90, icon: IconBrandJavascript, color: "#F7DF1E" },
+  { name: "Next.js", category: "Frontend", level: 70, icon: IconBrandNextjs, color: "#ffffff" },
+  { name: "Tailwind CSS", category: "Frontend", level: 95, icon: IconBrandTailwind, color: "#06B6D4" },
+  { name: "Framer Motion", category: "Frontend", level: 82, icon: IconBrandFramerMotion, color: "#FF0055" },
   // Backend
-  { name: "Node.js", category: "Backend", level: 88, icon: "🟢", color: "#68A063" },
-  { name: "Python", category: "Backend", level: 70, icon: "🐍", color: "#FFD43B" },
-  { name: "PostgreSQL", category: "Backend", level: 85, icon: "🐘", color: "#336791" },
-  { name: "GraphQL", category: "Backend", level: 82, icon: "◈", color: "#E10098" },
-  { name: "Redis", category: "Backend", level: 70, icon: "🔴", color: "#FF4438" },
-  { name: "REST APIs", category: "Backend", level: 70, icon: "🔗", color: "#00f5ff" },
+  { name: "Node.js", category: "Backend", level: 88, icon: IconBrandNodejs, color: "#68A063" },
+  { name: "Telegram Bots", category: "Backend", level: 90, icon: IconBrandTelegram, color: "#26A5E4" },
+  { name: "Java · Spring Boot", category: "Backend", level: 70, icon: IconCoffee, color: "#ED8B00" },
+  { name: "Python", category: "Backend", level: 70, icon: IconBrandPython, color: "#FFD43B" },
+  { name: "PostgreSQL", category: "Backend", level: 85, icon: IconDatabase, color: "#4169E1" },
+  { name: "MongoDB", category: "Backend", level: 75, icon: IconBrandMongodb, color: "#47A248" },
+  { name: "Prisma", category: "Backend", level: 80, icon: IconBrandPrisma, color: "#5A67D8" },
+  { name: "REST APIs", category: "Backend", level: 85, icon: IconApi, color: "#00f5ff" },
   // Design
-  { name: "Figma", category: "Design", level: 90, icon: "🎨", color: "#F24E1E" },
-  { name: "UI/UX Design", category: "Design", level: 85, icon: "✏️", color: "#bf5fff" },
-  { name: "Design Systems", category: "Design", level: 80, icon: "🧩", color: "#FF7262" },
-  { name: "Prototyping", category: "Design", level: 75, icon: "🔁", color: "#1ABCFE" },
+  { name: "Figma", category: "Design", level: 90, icon: IconBrandFigma, color: "#F24E1E" },
+  { name: "UI/UX Design", category: "Design", level: 85, icon: IconPencil, color: "#bf5fff" },
+  { name: "Design Systems", category: "Design", level: 80, icon: IconComponents, color: "#FF7262" },
   // DevOps
-  { name: "Docker", category: "DevOps", level: 70, icon: "🐳", color: "#2496ED" },
-  { name: "AWS", category: "DevOps", level: 70, icon: "☁️", color: "#FF9900" },
-  { name: "CI/CD", category: "DevOps", level: 75, icon: "🔄", color: "#00f5ff" },
-  { name: "Git", category: "DevOps", level: 95, icon: "🌿", color: "#F05032" },
+  { name: "Git & GitHub", category: "DevOps", level: 95, icon: IconBrandGit, color: "#F05032" },
+  { name: "Docker", category: "DevOps", level: 70, icon: IconBrandDocker, color: "#2496ED" },
+  { name: "Cloudflare Workers", category: "DevOps", level: 75, icon: IconBrandCloudflare, color: "#F38020" },
+  { name: "Netlify · Deploy", category: "DevOps", level: 90, icon: IconCloud, color: "#00C7B7" },
+  { name: "Firebase", category: "DevOps", level: 75, icon: IconBrandFirebase, color: "#FFCA28" },
 ];
 
 /* ── SVG ring progress ── */
@@ -119,7 +129,7 @@ function SkillCard({ skill, index }) {
           }}
           transition={{ duration: 0.25 }}
         >
-          <span>{skill.icon}</span>
+          <skill.icon size={22} stroke={1.6} color={skill.color} />
         </motion.div>
 
         {/* Name + bar */}
@@ -305,9 +315,9 @@ export default function SkillsSection() {
           </div>
           <MarqueeRow
             items={[
-              "Prisma", "tRPC", "Zustand", "Tanstack Query", "Storybook",
-              "Playwright", "Vitest", "Cloudflare", "Vercel", "Supabase",
-              "Three.js", "D3.js", "Stripe", "Socket.io", "Prisma",
+              "Express", "Telegraf", "grammY", "Pinia", "Vue Router",
+              "Vite", "Gemini API", "Payme", "Click", "JWT",
+              "Swagger", "Ant Design", "Bootstrap", "PWA", "Google Forms API",
             ]}
           />
         </div>

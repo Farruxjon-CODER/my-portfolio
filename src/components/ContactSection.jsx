@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
+import { IconArrowRight, IconCheck, IconRefresh, IconMapPin, IconMail, IconClock } from "@tabler/icons-react";
 
 /* ── Floating label input ── */
 function FloatingInput({
@@ -88,10 +89,10 @@ function FloatingInput({
 
 /* ── Submit button states ── */
 const BUTTON_STATES = {
-  idle: { label: "Send Message", icon: "→" },
-  loading: { label: "Sending...", icon: null },
-  success: { label: "Message Sent!", icon: "✓" },
-  error: { label: "Try Again", icon: "↺" },
+  idle: { label: "Send Message", icon: <IconArrowRight size={16} stroke={2} /> },
+  loading: { label: "Opening mail...", icon: null },
+  success: { label: "Ready to send!", icon: <IconCheck size={16} stroke={2} /> },
+  error: { label: "Try Again", icon: <IconRefresh size={16} stroke={2} /> },
 };
 
 /* ── Info card ── */
@@ -158,8 +159,11 @@ export default function ContactSection() {
     if (Object.keys(e).length > 0) { setErrors(e); return; }
     setErrors({});
     setSubmitState("loading");
-    // Simulate async send
-    await new Promise((r) => setTimeout(r, 1800));
+    // Open the visitor's mail app with the message filled in
+    const subject = form.subject.trim() || `Portfolio message from ${form.name}`;
+    const body = `${form.message}\n\n— ${form.name} (${form.email})`;
+    window.location.href = `mailto:yusufjonovfarrux77@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    await new Promise((r) => setTimeout(r, 600));
     setSubmitState("success");
     setForm({ name: "", email: "", subject: "", message: "" });
     setTimeout(() => setSubmitState("idle"), 3500);
@@ -254,21 +258,21 @@ export default function ContactSection() {
 
             {/* Contact info cards */}
             <InfoCard
-              icon="📍"
+              icon={<IconMapPin size={20} stroke={1.6} color="#00f5ff" />}
               label="Location"
               value="Uzbekistan, Syrdarya"
               color="#00f5ff"
               delay={0.15}
             />
             <InfoCard
-              icon="✉️"
+              icon={<IconMail size={20} stroke={1.6} color="#bf5fff" />}
               label="Email"
               value="yusufjonovfarrux77@gmail.com"
               color="#bf5fff"
               delay={0.2}
             />
             <InfoCard
-              icon="⏰"
+              icon={<IconClock size={20} stroke={1.6} color="#00f5ff" />}
               label="Response time"
               value="Within 24 hours"
               color="#00f5ff"

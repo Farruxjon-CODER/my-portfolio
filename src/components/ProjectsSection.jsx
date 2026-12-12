@@ -1,110 +1,176 @@
 import { useRef, useState } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import {
+  IconBallFootball, IconBarbell, IconBook2, IconBriefcase, IconBuildingSkyscraper, IconCreditCard, IconDeviceGamepad2, IconDeviceWatch, IconForms, IconLanguage, IconRobot, IconToolsKitchen2,
+  IconArrowUpRight, IconArrowRight, IconBrandGithub, IconLock,
+} from "@tabler/icons-react";
 
 /* ── Project data ── */
+const GH = "https://github.com/Farruxjon-CODER";
+
 const PROJECTS = [
-//   {
-//     id: 1,
-//     title: "NovaDash",
-//     subtitle: "SaaS Analytics Platform",
-//     description:
-//       "A real-time analytics dashboard for SaaS businesses. Features multi-tenant architecture, live WebSocket updates, and an AI-powered insights engine that surfaces anomalies automatically.",
-//     tags: ["React", "Node.js", "PostgreSQL", "WebSockets", "AWS"],
-//     color: "#00f5ff",
-//     accent: "#bf5fff",
-//     featured: true,
-//     links: { demo: "#", github: "#" },
-//     metrics: [
-//       { val: "2.4s", label: "Load time" },
-//       { val: "99.9%", label: "Uptime" },
-//       { val: "50k+", label: "Users" },
-//     ],
-//   },
-//   {
-//     id: 2,
-//     title: "Morphix UI",
-//     subtitle: "Design System & Component Library",
-//     description:
-//       "An open-source React component library built with Radix UI primitives and Tailwind. Includes 80+ accessible components, dark/light theming, and full Storybook documentation.",
-//     tags: ["React", "TypeScript", "Radix UI", "Tailwind", "Storybook"],
-//     color: "#bf5fff",
-//     accent: "#00f5ff",
-//     featured: true,
-//     links: { demo: "#", github: "#" },
-//     metrics: [
-//       { val: "80+", label: "Components" },
-//       { val: "4.9★", label: "Rating" },
-//       { val: "1.2k", label: "GitHub stars" },
-//     ],
-//   },
-//   {
-//     id: 3,
-//     title: "Aether",
-//     subtitle: "AI Writing Assistant",
-//     description:
-//       "A GPT-4 powered writing tool with real-time collaboration, version history, and smart autocomplete. Built with Next.js App Router and Tiptap editor.",
-//     tags: ["Next.js", "OpenAI", "Tiptap", "Supabase", "Vercel"],
-//     color: "#00f5ff",
-//     accent: "#bf5fff",
-//     featured: false,
-//     links: { demo: "#", github: "#" },
-//     metrics: [
-//       { val: "10k+", label: "Documents" },
-//       { val: "~1ms", label: "Latency" },
-//       { val: "4.8★", label: "Rating" },
-//     ],
-//   },
-//   {
-//     id: 4,
-//     title: "TrailMap",
-//     subtitle: "Outdoor Adventure App",
-//     description:
-//       "A mobile-first PWA for hiking trail discovery with offline maps, GPX tracking, and community trip reports. Uses MapLibre GL for buttery-smooth map rendering.",
-//     tags: ["React", "MapLibre", "PWA", "IndexedDB", "Python"],
-//     color: "#68A063",
-//     accent: "#00f5ff",
-//     featured: false,
-//     links: { demo: "#", github: "#" },
-//     metrics: [
-//       { val: "5k+", label: "Trails" },
-//       { val: "100%", label: "Offline" },
-//       { val: "4.7★", label: "Rating" },
-//     ],
-//   },
-//   {
-//     id: 5,
-//     title: "Kōdo",
-//     subtitle: "Dev Productivity CLI Tool",
-//     description:
-//       "A Rust-based CLI that auto-generates boilerplate, manages dotfiles, and integrates with GitHub to scaffold entire project structures from a single command.",
-//     tags: ["Rust", "CLI", "GitHub API", "Shell"],
-//     color: "#FF9900",
-//     accent: "#bf5fff",
-//     featured: false,
-//     links: { demo: "#", github: "#" },
-//     metrics: [
-//       { val: "< 5ms", label: "Startup" },
-//       { val: "800+", label: "Downloads/day" },
-//       { val: "MIT", label: "License" },
-//     ],
-//   },
-//   {
-//     id: 6,
-//     title: "Luminary",
-//     subtitle: "Event Management Platform",
-//     description:
-//       "End-to-end event ticketing and management platform with Stripe payments, QR code check-in, and real-time attendee analytics. Handles 10k+ concurrent users.",
-//     tags: ["Next.js", "Stripe", "Redis", "PostgreSQL", "Docker"],
-//     color: "#F24E1E",
-//     accent: "#00f5ff",
-//     featured: false,
-//     links: { demo: "#", github: "#" },
-//     metrics: [
-//       { val: "10k+", label: "Concurrent" },
-//       { val: "< 2s", label: "Check-in" },
-//       { val: "99.8%", label: "Uptime" },
-//     ],
-//   },
+  {
+    id: 1,
+    title: "EduPay",
+    subtitle: "Tuition Payment Bot + Admin Dashboard",
+    icon: IconCreditCard,
+    description:
+      "A complete payment system for an education center: a Telegram bot where students find their courses by phone number and pay tuition via Payme / Click, plus a Next.js admin panel for students, groups, debtors and revenue charts. Both apps share one PostgreSQL database through Prisma.",
+    tags: ["TypeScript", "Telegraf", "Next.js", "Prisma", "PostgreSQL"],
+    color: "#00f5ff",
+    accent: "#bf5fff",
+    featured: true,
+    links: { github: `${GH}/payment_bot-AdminDashboard` },
+    metrics: [
+      { val: "2 apps", label: "One database" },
+      { val: "Payme", label: "& Click" },
+      { val: "100%", label: "TypeScript" },
+    ],
+  },
+  {
+    id: 2,
+    title: "O‘yinlar Markazi",
+    subtitle: "13 Offline Browser Games · PWA",
+    icon: IconDeviceGamepad2,
+    description:
+      "A collection of 13 browser games — Ball Sort, racing, Sudoku, checkers, 2048 and more — that work offline and install on Android as an app. Plain JavaScript with no libraries, wrapped in a “liquid glass” UI.",
+    tags: ["JavaScript", "PWA", "Canvas", "CSS3", "Service Worker"],
+    color: "#bf5fff",
+    accent: "#00f5ff",
+    featured: true,
+    links: { demo: "https://game-ball-sort.netlify.app", github: `${GH}/ball-sort-game` },
+    metrics: [
+      { val: "13", label: "Games" },
+      { val: "100%", label: "Offline" },
+      { val: "0", label: "Libraries" },
+    ],
+  },
+  {
+    id: 3,
+    title: "Shaxsiy AI Agent",
+    subtitle: "Personal AI Assistant on Telegram",
+    icon: IconRobot,
+    description:
+      "A personal AI agent in Telegram running on Cloudflare Workers with Google Gemini. Remembers things, keeps tasks and notes, sends reminders, checks weather and exchange rates, searches the web and understands photos, PDFs and voice messages.",
+    tags: ["JavaScript", "Cloudflare Workers", "Gemini AI", "Telegram API"],
+    color: "#00f5ff",
+    accent: "#bf5fff",
+    featured: true,
+    links: { github: `${GH}/shaxsiy-ai-agent` },
+    metrics: [
+      { val: "24/7", label: "Always on" },
+      { val: "$0", label: "Hosting" },
+      { val: "Voice", label: "Photo · PDF" },
+    ],
+  },
+  {
+    id: 4,
+    title: "Osonish API",
+    subtitle: "Job Portal Backend",
+    icon: IconBriefcase,
+    description:
+      "REST API for a job search platform in Uzbekistan: JWT auth with roles, resumes, vacancies with advanced filtered search, applications with status tracking and Swagger docs.",
+    tags: ["Java 17", "Spring Boot", "PostgreSQL", "Docker", "JWT"],
+    color: "#FF9900",
+    accent: "#00f5ff",
+    links: { github: `${GH}/osonish-backend-new` },
+  },
+  {
+    id: 5,
+    title: "IELTS Vocabulary",
+    subtitle: "Learning App for a Language Center",
+    icon: IconBook2,
+    description:
+      "~900 Oxford 3000 words by CEFR level with flashcards, quizzes, spaced review, progress charts and a gamified coin leaderboard.",
+    tags: ["Vue 3", "TypeScript", "Tailwind", "Firebase", "PWA"],
+    color: "#42B883",
+    accent: "#00f5ff",
+    links: { demo: "https://javlonbeksielts.netlify.app", github: `${GH}/Javlonbek-s-Vocabulary-App` },
+  },
+  {
+    id: 6,
+    title: "Barokat",
+    subtitle: "Restaurant Website · uz / ru / en",
+    icon: IconToolsKitchen2,
+    description:
+      "A one-page site for a national cuisine restaurant in Syrdarya with a full menu and prices in three languages, generated by a small Python build script.",
+    tags: ["HTML", "CSS", "Python", "i18n"],
+    color: "#F24E1E",
+    accent: "#bf5fff",
+    links: { demo: "https://barokat-milliy-taomlari.netlify.app", github: `${GH}/barokat-site` },
+  },
+  {
+    id: 7,
+    title: "Savolxona",
+    subtitle: "Survey Landing + Google Forms",
+    icon: IconForms,
+    description:
+      "A multilingual, responsive feedback landing page. The form is built in Vue, while answers go straight to Google Forms — no backend needed.",
+    tags: ["Vue 3", "Vite", "Google Forms"],
+    color: "#bf5fff",
+    accent: "#00f5ff",
+    links: { demo: "https://savolxona.netlify.app", github: `${GH}/Savolxona-VueJs-GoogleForms` },
+  },
+  {
+    id: 8,
+    title: "Sport Hub",
+    subtitle: "Sports News & Results",
+    icon: IconBallFootball,
+    description:
+      "Pick a league and the whole page re-themes with its colors, news, fixtures and standings. 8 leagues including UPL and UFC, all driven by one config object.",
+    tags: ["JavaScript", "Bootstrap", "HTML", "CSS"],
+    color: "#68A063",
+    accent: "#00f5ff",
+    links: { demo: "https://sporthubuz.netlify.app", github: `${GH}/SportHUB` },
+  },
+  {
+    id: 9,
+    title: "Aqlli Soat",
+    subtitle: "Smart Watch Product Page",
+    icon: IconDeviceWatch,
+    description:
+      "A product landing page for a smart watch with an animated, modern layout.",
+    tags: ["JavaScript", "HTML", "CSS"],
+    color: "#00f5ff",
+    accent: "#bf5fff",
+    links: { demo: "https://smartsoat.netlify.app" },
+  },
+  {
+    id: 10,
+    title: "Contractor-X",
+    subtitle: "Construction Company Website",
+    icon: IconBuildingSkyscraper,
+    description:
+      "A multi-page website for a construction company with Vue Router, Pinia and Ant Design Vue, built at IT Shaharcha.",
+    tags: ["Vue 3", "Vue Router", "Pinia", "Ant Design"],
+    color: "#42B883",
+    accent: "#bf5fff",
+    links: { github: `${GH}/IT-Shaharcha_Contractor-X` },
+  },
+  {
+    id: 11,
+    title: "Sportova+",
+    subtitle: "Sports Equipment Store",
+    icon: IconBarbell,
+    description:
+      "A landing and catalog page for an online sports equipment store: wall bars, dumbbells, kettlebells and more.",
+    tags: ["HTML", "CSS"],
+    color: "#F24E1E",
+    accent: "#00f5ff",
+    links: { github: `${GH}/Sportova-` },
+  },
+  {
+    id: 12,
+    title: "Wordly",
+    subtitle: "Telegram Mini App",
+    icon: IconLanguage,
+    description:
+      "A vocabulary practice Telegram Mini App that opens right inside the chat.",
+    tags: ["TypeScript", "Telegram Mini App"],
+    color: "#bf5fff",
+    accent: "#00f5ff",
+    links: { demo: "https://javlonbeksbot.netlify.app" },
+  },
 ];
 
 /* ── Tech tag pill ── */
@@ -124,7 +190,7 @@ function TagPill({ label, color }) {
 }
 
 /* ── Image placeholder ── */
-function ProjectImage({ title, color, accent }) {
+function ProjectImage({ title, color, accent, icon: Icon }) {
   return (
     <div
       className="relative w-full aspect-[16/9] rounded-xl overflow-hidden"
@@ -144,13 +210,13 @@ function ProjectImage({ title, color, accent }) {
       {/* Center label */}
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+          className="w-16 h-16 rounded-2xl flex items-center justify-center"
           style={{
             background: `${color}20`,
             border: `1px solid ${color}30`,
           }}
         >
-          🖼️
+          <Icon size={34} stroke={1.5} color={color} />
         </div>
         <span
           className="font-mono text-xs tracking-widest opacity-40"
@@ -219,7 +285,7 @@ function FeaturedCard({ project, index }) {
           whileHover={{ scale: 1.02 }}
           transition={{ duration: 0.35 }}
         >
-          <ProjectImage title={project.title} color={project.color} accent={project.accent} />
+          <ProjectImage title={project.title} color={project.color} accent={project.accent} icon={project.icon} />
         </motion.div>
       </div>
 
@@ -270,8 +336,11 @@ function FeaturedCard({ project, index }) {
 
         {/* Buttons */}
         <div className="flex items-center gap-3 pt-1">
+          {project.links.demo && (
           <motion.a
             href={project.links.demo}
+            target="_blank"
+            rel="noreferrer"
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-display font-semibold text-sm text-obsidian relative overflow-hidden"
             style={{ background: `linear-gradient(135deg, ${project.color}, ${project.accent})` }}
             whileHover={{ scale: 1.05 }}
@@ -284,17 +353,24 @@ function FeaturedCard({ project, index }) {
               whileHover={{ x: "100%" }}
               transition={{ duration: 0.35 }}
             />
-            <span className="relative z-10">↗ Live Demo</span>
+            <span className="relative z-10 flex items-center gap-1.5">
+              <IconArrowUpRight size={16} stroke={2} /> Live Demo
+            </span>
           </motion.a>
+          )}
+          {project.links.github && (
           <motion.a
             href={project.links.github}
+            target="_blank"
+            rel="noreferrer"
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-display font-semibold text-sm text-slate-300 border border-white/10 hover:border-white/20 hover:text-white transition-colors"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
             data-cursor
           >
-            ⌥ GitHub
+            <IconBrandGithub size={16} stroke={1.8} /> GitHub
           </motion.a>
+          )}
         </div>
       </div>
     </motion.div>
@@ -342,7 +418,7 @@ function SmallCard({ project, index }) {
 
       {/* Image */}
       <div className="p-4 pb-0">
-        <ProjectImage title={project.title} color={project.color} accent={project.accent} />
+        <ProjectImage title={project.title} color={project.color} accent={project.accent} icon={project.icon} />
       </div>
 
       {/* Content */}
@@ -374,22 +450,34 @@ function SmallCard({ project, index }) {
 
         {/* Links */}
         <div className="flex items-center gap-2 pt-1 border-t border-white/[0.04]">
-          <motion.a
-            href={project.links.demo}
-            className="flex-1 text-center py-2 rounded-lg font-mono text-[11px] font-medium transition-colors"
-            style={{ color: project.color, background: `${project.color}10` }}
-            whileHover={{ background: `${project.color}20` }}
-            data-cursor
-          >
-            ↗ Demo
-          </motion.a>
-          <motion.a
-            href={project.links.github}
-            className="flex-1 text-center py-2 rounded-lg font-mono text-[11px] text-slate-500 hover:text-white border border-white/[0.06] hover:border-white/20 transition-colors"
-            data-cursor
-          >
-            ⌥ Code
-          </motion.a>
+          {project.links.demo ? (
+            <motion.a
+              href={project.links.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="flex-1 flex items-center justify-center gap-1 py-2 rounded-lg font-mono text-[11px] font-medium transition-colors"
+              style={{ color: project.color, background: `${project.color}10` }}
+              whileHover={{ background: `${project.color}20` }}
+              data-cursor
+            >
+              <IconArrowUpRight size={13} stroke={2} /> Demo
+            </motion.a>
+          ) : null}
+          {project.links.github ? (
+            <motion.a
+              href={project.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="flex-1 flex items-center justify-center gap-1 py-2 rounded-lg font-mono text-[11px] text-slate-500 hover:text-white border border-white/[0.06] hover:border-white/20 transition-colors"
+              data-cursor
+            >
+              <IconBrandGithub size={13} stroke={1.8} /> Code
+            </motion.a>
+          ) : (
+            <span className="flex-1 flex items-center justify-center gap-1 py-2 rounded-lg font-mono text-[11px] text-slate-600 border border-white/[0.04]">
+              <IconLock size={13} stroke={1.8} /> Private
+            </span>
+          )}
         </div>
       </div>
     </motion.div>
@@ -437,8 +525,8 @@ export default function ProjectsSection() {
               <span className="gradient-text">built.</span>
             </h2>
             <p className="font-body text-slate-500 text-sm max-w-xs md:text-right leading-relaxed">
-              A selection of projects that showcase my range — from design
-              systems to AI tools to developer utilities.
+              Real products I've shipped — Telegram bots, payment systems,
+              web apps, games and APIs.
             </p>
           </div>
         </motion.div>
@@ -460,7 +548,7 @@ export default function ProjectsSection() {
           >
             Other noteworthy work
           </motion.p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-5">
             {rest.map((project, i) => (
               <SmallCard key={project.id} project={project} index={i} />
             ))}
@@ -475,7 +563,9 @@ export default function ProjectsSection() {
           className="text-center"
         >
           <motion.a
-            href="#"
+            href="https://github.com/Farruxjon-CODER?tab=repositories"
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex items-center gap-2 font-mono text-sm text-slate-500 hover:text-cyan-neon transition-colors group"
             whileHover={{ x: 4 }}
             data-cursor
@@ -484,8 +574,9 @@ export default function ProjectsSection() {
             <motion.span
               animate={{ x: [0, 4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity }}
+              className="inline-flex"
             >
-              →
+              <IconArrowRight size={16} stroke={1.8} />
             </motion.span>
           </motion.a>
         </motion.div>
