@@ -6,6 +6,7 @@ const ROLES = [
   "Full Stack Developer",
   "Telegram Bot Developer",
   "Vue & React Developer",
+  "Mobile App Developer",
   "C# · .NET Developer",
   "Product Builder",
 ];

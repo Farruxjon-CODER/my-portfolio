@@ -5,7 +5,7 @@ import {
   IconBrandTailwind, IconBrandFramerMotion, IconBrandNodejs, IconBrandTelegram, IconCoffee,
   IconBrandPython, IconDatabase, IconBrandMongodb, IconBrandPrisma, IconApi, IconBrandFigma,
   IconPencil, IconComponents, IconBrandGit, IconBrandDocker, IconBrandCloudflare, IconCloud,
-  IconBrandFirebase, IconBrandCSharp, IconBolt,
+  IconBrandFirebase, IconBrandCSharp, IconBolt, IconBrandReactNative, IconServer2,
 } from "@tabler/icons-react";
 
 /* ── Skill data ── */
@@ -20,8 +20,10 @@ const SKILLS = [
   { name: "Next.js", category: "Frontend", level: 70, icon: IconBrandNextjs, color: "#ffffff" },
   { name: "Tailwind CSS", category: "Frontend", level: 95, icon: IconBrandTailwind, color: "#06B6D4" },
   { name: "Framer Motion", category: "Frontend", level: 82, icon: IconBrandFramerMotion, color: "#FF0055" },
+  { name: "React Native · Expo", category: "Frontend", level: 72, icon: IconBrandReactNative, color: "#61DAFB" },
   // Backend
   { name: "Node.js", category: "Backend", level: 88, icon: IconBrandNodejs, color: "#68A063" },
+  { name: "NestJS", category: "Backend", level: 75, icon: IconServer2, color: "#E0234E" },
   { name: "Telegram Bots", category: "Backend", level: 90, icon: IconBrandTelegram, color: "#26A5E4" },
   { name: "C# · .NET", category: "Backend", level: 80, icon: IconBrandCSharp, color: "#9B4F96" },
   { name: "FastAPI", category: "Backend", level: 80, icon: IconBolt, color: "#009688" },
@@ -320,6 +322,7 @@ export default function SkillsSection() {
               "Express", "Telegraf", "grammY", "Pinia", "Vue Router",
               "Vite", "Gemini API", "Payme", "Click", "JWT",
               "Swagger", "Nginx", "WPF", "SignalR", "PWA",
+              "SQLite", "Drizzle", "TanStack Query", "Zustand", "Web Push", "i18n",
             ]}
           />
         </div>

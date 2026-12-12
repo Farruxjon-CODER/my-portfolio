@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import {
-  IconBallFootball, IconBarbell, IconBook2, IconBriefcase, IconBuildingSkyscraper, IconCreditCard, IconDeviceGamepad2, IconDeviceWatch, IconForms, IconRobot, IconToolsKitchen2,
+  IconBallFootball, IconBarbell, IconBook2, IconBriefcase, IconBuildingSkyscraper, IconCreditCard, IconDeviceGamepad2, IconDeviceWatch, IconForms, IconLanguage, IconChefHat, IconRobot, IconToolsKitchen2,
   IconArrowUpRight, IconArrowRight, IconBrandGithub, IconLock, IconSchool, IconShieldLock,
 } from "@tabler/icons-react";
 
@@ -45,6 +45,25 @@ const PROJECTS = [
       { val: "100+", label: "Users" },
       { val: "4-layer", label: "Security" },
       { val: "LAN", label: "Admin panel" },
+    ],
+  },
+  {
+    id: 15,
+    title: "OFEDU English",
+    image: "/projects/ofedu.webp",
+    subtitle: "CEFR English Learning App for Android",
+    icon: IconLanguage,
+    description:
+      "An English course app built on CEFR levels (A1–B1): grammar, reading, listening, speaking and writing lessons with a vocabulary trainer and 1v1 battles. Offline-first: the phone keeps its own SQLite database and syncs with a NestJS API; lesson audio is generated once and served from object storage. Comes with an admin panel and is being prepared for Google Play.",
+    tags: ["Expo", "React Native", "NestJS", "PostgreSQL", "Prisma", "TypeScript"],
+    color: "#00f5ff",
+    accent: "#bf5fff",
+    featured: true,
+    links: {},
+    metrics: [
+      { val: "A1–B1", label: "CEFR levels" },
+      { val: "5", label: "Skills" },
+      { val: "Offline", label: "SQLite + sync" },
     ],
   },
   {
@@ -143,6 +162,19 @@ const PROJECTS = [
     links: { demo: "https://barokat-milliy-taomlari.netlify.app", github: `${GH}/barokat-site` },
   },
   {
+    id: 16,
+    title: "Mirandi Restaurant",
+    image: "/projects/mirandi.webp",
+    subtitle: "Restaurant & Choyxona Website · uz / ru / en",
+    icon: IconChefHat,
+    description:
+      "A one-page site for a family restaurant and modern choyxona in Tashkent: a menu of 40 dishes in 6 categories with photos and prices, banquet halls, delivery and table booking, in three languages.",
+    tags: ["HTML", "CSS", "JavaScript", "i18n"],
+    color: "#F24E1E",
+    accent: "#bf5fff",
+    links: { demo: "https://mirandi-restaurant.netlify.app", github: `${GH}/mirandi-restaurant` },
+  },
+  {
     id: 7,
     title: "Savolxona",
     image: "/projects/savolxona.webp",
@@ -172,11 +204,11 @@ const PROJECTS = [
     id: 9,
     title: "Aqlli Soat",
     image: "/projects/smartsoat.webp",
-    subtitle: "Smart Watch Product Page",
+    subtitle: "Clock, Weather & Reminders",
     icon: IconDeviceWatch,
     description:
-      "A product landing page for a smart watch with an animated, modern layout.",
-    tags: ["JavaScript", "HTML", "CSS"],
+      "A live clock, weather and world time zones, plus reminders that arrive as push notifications even when the tab is closed: a service worker and a Netlify scheduled function deliver them.",
+    tags: ["JavaScript", "Service Worker", "Web Push", "Netlify Functions"],
     color: "#00f5ff",
     accent: "#bf5fff",
     links: { demo: "https://smartsoat.netlify.app" },

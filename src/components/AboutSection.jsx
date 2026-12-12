@@ -187,16 +187,22 @@ export default function AboutSection() {
       color: "#00f5ff",
     },
     {
+      role: "Mobile Developer",
+      company: "OFEDU English · Expo + NestJS",
+      period: "2026 – Present",
+      color: "#bf5fff",
+    },
+    {
       role: "Telegram Bot Developer",
       company: "Payments, AI agents, Mini Apps",
       period: "2025 – Present",
-      color: "#bf5fff",
+      color: "#00f5ff",
     },
     {
       role: "Frontend Developer",
       company: "IT Shaharcha",
       period: "2025",
-      color: "#00f5ff",
+      color: "#bf5fff",
     },
   ];
 
@@ -274,8 +280,9 @@ export default function AboutSection() {
             <Reveal delay={0.28}>
               <p className="font-body text-slate-400 leading-relaxed text-[15px]">
                 I've shipped ExamPro, a Telegram Mini App with 2000+ users, and
-                a Safe Exam Browser used by 100+ students, plus AI agents,
-                offline-first games and sites for local businesses. I believe the best interfaces are the ones you
+                a Safe Exam Browser used by 100+ students. Now I'm building OFEDU
+                English, an offline-first Android app for learning English, alongside
+                AI agents, games and sites for local businesses. I believe the best interfaces are the ones you
                 don't notice — they just{" "}
                 <span className="text-cyan-neon/90 font-medium">feel right</span>.
               </p>
