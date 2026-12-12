@@ -6,7 +6,7 @@ const ROLES = [
   "Full Stack Developer",
   "Telegram Bot Developer",
   "Vue & React Developer",
-  "Java · Spring Boot",
+  "C# · .NET Developer",
   "Product Builder",
 ];
 
@@ -260,9 +260,9 @@ export default function HeroSection() {
             className="flex gap-8 mt-16 pt-8 border-t border-white/[0.06]"
           >
             {[
-              { val: "1+", label: "Years Experience" },
+              { val: "1.5+", label: "Years Experience" },
               { val: "30+", label: "Repositories" },
-              { val: "7+", label: "Telegram Bots" },
+              { val: "2000+", label: "App Users" },
             ].map(({ val, label }) => (
               <div key={label} className="flex flex-col gap-1">
                 <span className="font-display text-2xl font-bold gradient-text">{val}</span>

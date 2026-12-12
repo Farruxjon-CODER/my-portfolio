@@ -5,7 +5,7 @@ import {
   IconBrandTailwind, IconBrandFramerMotion, IconBrandNodejs, IconBrandTelegram, IconCoffee,
   IconBrandPython, IconDatabase, IconBrandMongodb, IconBrandPrisma, IconApi, IconBrandFigma,
   IconPencil, IconComponents, IconBrandGit, IconBrandDocker, IconBrandCloudflare, IconCloud,
-  IconBrandFirebase,
+  IconBrandFirebase, IconBrandCSharp, IconBolt,
 } from "@tabler/icons-react";
 
 /* ── Skill data ── */
@@ -23,6 +23,8 @@ const SKILLS = [
   // Backend
   { name: "Node.js", category: "Backend", level: 88, icon: IconBrandNodejs, color: "#68A063" },
   { name: "Telegram Bots", category: "Backend", level: 90, icon: IconBrandTelegram, color: "#26A5E4" },
+  { name: "C# · .NET", category: "Backend", level: 80, icon: IconBrandCSharp, color: "#9B4F96" },
+  { name: "FastAPI", category: "Backend", level: 80, icon: IconBolt, color: "#009688" },
   { name: "Java · Spring Boot", category: "Backend", level: 70, icon: IconCoffee, color: "#ED8B00" },
   { name: "Python", category: "Backend", level: 70, icon: IconBrandPython, color: "#FFD43B" },
   { name: "PostgreSQL", category: "Backend", level: 85, icon: IconDatabase, color: "#4169E1" },
@@ -317,7 +319,7 @@ export default function SkillsSection() {
             items={[
               "Express", "Telegraf", "grammY", "Pinia", "Vue Router",
               "Vite", "Gemini API", "Payme", "Click", "JWT",
-              "Swagger", "Ant Design", "Bootstrap", "PWA", "Google Forms API",
+              "Swagger", "Nginx", "WPF", "SignalR", "PWA",
             ]}
           />
         </div>

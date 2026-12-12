@@ -244,9 +244,9 @@ export default function AboutSection() {
 
               {/* Stats below card */}
               <div className="grid grid-cols-3 gap-3 mt-6">
-                <StatPill number="1+" label="Years Experience" delay={0.2} />
+                <StatPill number="1.5+" label="Years Experience" delay={0.2} />
                 <StatPill number="30+" label="Repositories" delay={0.3} />
-                <StatPill number="7+" label="Telegram Bots" delay={0.4} />
+                <StatPill number="2000+" label="App Users" delay={0.4} />
               </div>
             </div>
           </Reveal>
@@ -266,16 +266,16 @@ export default function AboutSection() {
               <p className="font-body text-slate-400 leading-relaxed text-[15px]">
                 I'm a full-stack developer from Syrdarya, Uzbekistan. I build
                 Telegram bots, payment systems, REST APIs and web apps with
-                Vue, React, Node.js and Java — products that are fast,
+                Vue, React, Node.js, C#/.NET and FastAPI — products that are fast,
                 accessible and a genuine joy to use.
               </p>
             </Reveal>
 
             <Reveal delay={0.28}>
               <p className="font-body text-slate-400 leading-relaxed text-[15px]">
-                Recently I've been shipping AI agents on Cloudflare Workers,
-                offline-first PWA games and multilingual sites for local
-                businesses. I believe the best interfaces are the ones you
+                I've shipped ExamPro, a Telegram Mini App with 2000+ users, and
+                a Safe Exam Browser used by 100+ students, plus AI agents,
+                offline-first games and sites for local businesses. I believe the best interfaces are the ones you
                 don't notice — they just{" "}
                 <span className="text-cyan-neon/90 font-medium">feel right</span>.
               </p>

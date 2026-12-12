@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import {
-  IconBallFootball, IconBarbell, IconBook2, IconBriefcase, IconBuildingSkyscraper, IconCreditCard, IconDeviceGamepad2, IconDeviceWatch, IconForms, IconLanguage, IconRobot, IconToolsKitchen2,
-  IconArrowUpRight, IconArrowRight, IconBrandGithub, IconLock,
+  IconBallFootball, IconBarbell, IconBook2, IconBriefcase, IconBuildingSkyscraper, IconCreditCard, IconDeviceGamepad2, IconDeviceWatch, IconForms, IconRobot, IconToolsKitchen2,
+  IconArrowUpRight, IconArrowRight, IconBrandGithub, IconLock, IconSchool, IconShieldLock,
 } from "@tabler/icons-react";
 
 /* ── Project data ── */
@@ -10,8 +10,47 @@ const GH = "https://github.com/Farruxjon-CODER";
 
 const PROJECTS = [
   {
+    id: 13,
+    title: "ExamPro",
+    image: "/projects/exampro.webp",
+    subtitle: "History Learning Telegram Mini App",
+    icon: IconSchool,
+    description:
+      "A Telegram Mini App for learning history, built end to end: client app, backend and admin panel. Subjects, grades, topics and question banks; free tests with paid PDF/Word guides and a manual payment approval flow.",
+    tags: ["Vue 3", "FastAPI", "PostgreSQL", "Docker", "Nginx"],
+    color: "#00f5ff",
+    accent: "#bf5fff",
+    featured: true,
+    links: {},
+    metrics: [
+      { val: "2000+", label: "Users" },
+      { val: "3", label: "Apps in one" },
+      { val: "2026", label: "Shipped" },
+    ],
+  },
+  {
+    id: 14,
+    title: "Safe Exam Browser",
+    image: "/projects/seb.webp",
+    subtitle: "Secure Online Exam Platform for Windows",
+    icon: IconShieldLock,
+    description:
+      "A Windows kiosk app that locks the PC during online exams: blocks system keys and Task Manager, watches ~60 forbidden apps, proctors through the camera on-device, and ships with a SignalR admin panel over LAN and an Inno Setup installer.",
+    tags: ["C#", ".NET 8", "WPF", "WebView2", "SignalR"],
+    color: "#bf5fff",
+    accent: "#00f5ff",
+    featured: true,
+    links: {},
+    metrics: [
+      { val: "100+", label: "Users" },
+      { val: "4-layer", label: "Security" },
+      { val: "LAN", label: "Admin panel" },
+    ],
+  },
+  {
     id: 1,
     title: "EduPay",
+    image: "/projects/edupay.webp",
     subtitle: "Tuition Payment Bot + Admin Dashboard",
     icon: IconCreditCard,
     description:
@@ -30,6 +69,7 @@ const PROJECTS = [
   {
     id: 2,
     title: "O‘yinlar Markazi",
+    image: "/projects/games.webp",
     subtitle: "13 Offline Browser Games · PWA",
     icon: IconDeviceGamepad2,
     description:
@@ -48,6 +88,7 @@ const PROJECTS = [
   {
     id: 3,
     title: "Shaxsiy AI Agent",
+    image: "/projects/agent.webp",
     subtitle: "Personal AI Assistant on Telegram",
     icon: IconRobot,
     description:
@@ -55,7 +96,6 @@ const PROJECTS = [
     tags: ["JavaScript", "Cloudflare Workers", "Gemini AI", "Telegram API"],
     color: "#00f5ff",
     accent: "#bf5fff",
-    featured: true,
     links: { github: `${GH}/shaxsiy-ai-agent` },
     metrics: [
       { val: "24/7", label: "Always on" },
@@ -66,6 +106,7 @@ const PROJECTS = [
   {
     id: 4,
     title: "Osonish API",
+    image: "/projects/osonish.webp",
     subtitle: "Job Portal Backend",
     icon: IconBriefcase,
     description:
@@ -78,6 +119,7 @@ const PROJECTS = [
   {
     id: 5,
     title: "IELTS Vocabulary",
+    image: "/projects/ielts.webp",
     subtitle: "Learning App for a Language Center",
     icon: IconBook2,
     description:
@@ -90,6 +132,7 @@ const PROJECTS = [
   {
     id: 6,
     title: "Barokat",
+    image: "/projects/barokat.webp",
     subtitle: "Restaurant Website · uz / ru / en",
     icon: IconToolsKitchen2,
     description:
@@ -102,6 +145,7 @@ const PROJECTS = [
   {
     id: 7,
     title: "Savolxona",
+    image: "/projects/savolxona.webp",
     subtitle: "Survey Landing + Google Forms",
     icon: IconForms,
     description:
@@ -114,6 +158,7 @@ const PROJECTS = [
   {
     id: 8,
     title: "Sport Hub",
+    image: "/projects/sporthub.webp",
     subtitle: "Sports News & Results",
     icon: IconBallFootball,
     description:
@@ -126,6 +171,7 @@ const PROJECTS = [
   {
     id: 9,
     title: "Aqlli Soat",
+    image: "/projects/smartsoat.webp",
     subtitle: "Smart Watch Product Page",
     icon: IconDeviceWatch,
     description:
@@ -138,6 +184,7 @@ const PROJECTS = [
   {
     id: 10,
     title: "Contractor-X",
+    image: "/projects/contractor.webp",
     subtitle: "Construction Company Website",
     icon: IconBuildingSkyscraper,
     description:
@@ -150,6 +197,7 @@ const PROJECTS = [
   {
     id: 11,
     title: "Sportova+",
+    image: "/projects/sportova.webp",
     subtitle: "Sports Equipment Store",
     icon: IconBarbell,
     description:
@@ -158,18 +206,6 @@ const PROJECTS = [
     color: "#F24E1E",
     accent: "#00f5ff",
     links: { github: `${GH}/Sportova-` },
-  },
-  {
-    id: 12,
-    title: "Wordly",
-    subtitle: "Telegram Mini App",
-    icon: IconLanguage,
-    description:
-      "A vocabulary practice Telegram Mini App that opens right inside the chat.",
-    tags: ["TypeScript", "Telegram Mini App"],
-    color: "#bf5fff",
-    accent: "#00f5ff",
-    links: { demo: "https://javlonbeksbot.netlify.app" },
   },
 ];
 
@@ -190,10 +226,29 @@ function TagPill({ label, color }) {
 }
 
 /* ── Image placeholder ── */
-function ProjectImage({ title, color, accent, icon: Icon }) {
+function ProjectImage({ title, color, accent, icon: Icon, image }) {
+  if (image) {
+    return (
+      <div
+        className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border"
+        style={{ borderColor: `${color}25`, background: `${color}08` }}
+      >
+        <img
+          src={image}
+          alt={`${title} screenshot`}
+          loading="lazy"
+          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: `linear-gradient(to top, rgba(8,10,15,0.35), transparent 40%)` }}
+        />
+      </div>
+    );
+  }
   return (
     <div
-      className="relative w-full aspect-[16/9] rounded-xl overflow-hidden"
+      className="relative w-full aspect-[16/10] rounded-xl overflow-hidden"
       style={{ background: `linear-gradient(135deg, ${color}10, ${accent}10)` }}
     >
       {/* Grid lines */}
@@ -285,7 +340,7 @@ function FeaturedCard({ project, index }) {
           whileHover={{ scale: 1.02 }}
           transition={{ duration: 0.35 }}
         >
-          <ProjectImage title={project.title} color={project.color} accent={project.accent} icon={project.icon} />
+          <ProjectImage title={project.title} color={project.color} accent={project.accent} icon={project.icon} image={project.image} />
         </motion.div>
       </div>
 
@@ -336,6 +391,11 @@ function FeaturedCard({ project, index }) {
 
         {/* Buttons */}
         <div className="flex items-center gap-3 pt-1">
+          {!project.links.demo && !project.links.github && (
+            <span className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs text-slate-400 border border-white/10">
+              <IconLock size={15} stroke={1.8} /> Private · production project
+            </span>
+          )}
           {project.links.demo && (
           <motion.a
             href={project.links.demo}
@@ -418,7 +478,7 @@ function SmallCard({ project, index }) {
 
       {/* Image */}
       <div className="p-4 pb-0">
-        <ProjectImage title={project.title} color={project.color} accent={project.accent} icon={project.icon} />
+        <ProjectImage title={project.title} color={project.color} accent={project.accent} icon={project.icon} image={project.image} />
       </div>
 
       {/* Content */}
