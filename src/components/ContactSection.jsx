@@ -90,8 +90,8 @@ function FloatingInput({
 /* ── Submit button states ── */
 const BUTTON_STATES = {
   idle: { label: "Send Message", icon: <IconArrowRight size={16} stroke={2} /> },
-  loading: { label: "Opening mail...", icon: null },
-  success: { label: "Ready to send!", icon: <IconCheck size={16} stroke={2} /> },
+  loading: { label: "Sending...", icon: null },
+  success: { label: "Message Sent!", icon: <IconCheck size={16} stroke={2} /> },
   error: { label: "Try Again", icon: <IconRefresh size={16} stroke={2} /> },
 };
 
@@ -140,6 +140,7 @@ export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState({});
   const [submitState, setSubmitState] = useState("idle");
+  const [botField, setBotField] = useState("");
 
   const update = (field) => (e) =>
     setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -159,13 +160,26 @@ export default function ContactSection() {
     if (Object.keys(e).length > 0) { setErrors(e); return; }
     setErrors({});
     setSubmitState("loading");
-    // Open the visitor's mail app with the message filled in
-    const subject = form.subject.trim() || `Portfolio message from ${form.name}`;
-    const body = `${form.message}\n\n— ${form.name} (${form.email})`;
-    window.location.href = `mailto:yusufjonovfarrux77@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    await new Promise((r) => setTimeout(r, 600));
-    setSubmitState("success");
-    setForm({ name: "", email: "", subject: "", message: "" });
+    try {
+      const body = new URLSearchParams({
+        "form-name": "contact",
+        "bot-field": botField,
+        name: form.name.trim(),
+        email: form.email.trim(),
+        subject: form.subject.trim() || `Portfolio: new message from ${form.name.trim()}`,
+        message: form.message.trim(),
+      }).toString();
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setSubmitState("success");
+      setForm({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      setSubmitState("error");
+    }
     setTimeout(() => setSubmitState("idle"), 3500);
   };
 
@@ -368,6 +382,18 @@ export default function ContactSection() {
                   value={form.message}
                   onChange={update("message")}
                   error={errors.message}
+                />
+
+                {/* Honeypot: hidden from people, bots fill it and get rejected */}
+                <input
+                  type="text"
+                  name="bot-field"
+                  value={botField}
+                  onChange={(e) => setBotField(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
                 />
 
                 {/* Submit */}
