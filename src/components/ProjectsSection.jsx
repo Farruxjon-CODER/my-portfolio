@@ -105,6 +105,29 @@ const PROJECTS = [
     ],
   },
   {
+    id: 17,
+    title: "Nuri: Sarguzasht",
+    image: "/projects/nuri.webp",
+    subtitle: "2D Pixel-Art Platformer · Unity · Android & Windows",
+    icon: IconDeviceGamepad2,
+    description:
+      "An original 2D platformer built in Unity 6 with C#: 6 levels, 5 enemy types (some can't be stomped), lava, saw blades, falling icicles and timed platforms. Double jump, wall jump and dash; on-screen touch controls on Android. All pixel art and sound are generated in code, and the build tests itself across every level.",
+    tags: ["C#", "Unity 6", "URP 2D", "Android", "Pixel Art"],
+    color: "#bf5fff",
+    accent: "#00f5ff",
+    featured: true,
+    links: {
+      demo: "https://github.com/Farruxjon-CODER/nuri-platformer/releases/latest",
+      demoLabel: "Download",
+      github: `${GH}/nuri-platformer`,
+    },
+    metrics: [
+      { val: "6", label: "Levels" },
+      { val: "5", label: "Enemy types" },
+      { val: "APK", label: "& Windows" },
+    ],
+  },
+  {
     id: 3,
     title: "Shaxsiy AI Agent",
     image: "/projects/agent.webp",
@@ -446,7 +469,7 @@ function FeaturedCard({ project, index }) {
               transition={{ duration: 0.35 }}
             />
             <span className="relative z-10 flex items-center gap-1.5">
-              <IconArrowUpRight size={16} stroke={2} /> Live Demo
+              <IconArrowUpRight size={16} stroke={2} /> {project.links.demoLabel ?? "Live Demo"}
             </span>
           </motion.a>
           )}
@@ -552,7 +575,7 @@ function SmallCard({ project, index }) {
               whileHover={{ background: `${project.color}20` }}
               data-cursor
             >
-              <IconArrowUpRight size={13} stroke={2} /> Demo
+              <IconArrowUpRight size={13} stroke={2} /> {project.links.demoLabel ?? "Demo"}
             </motion.a>
           ) : null}
           {project.links.github ? (
